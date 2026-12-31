@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WireDrop Lite: DC voltage drop calculator</title>
+  <meta name="description" content="Free offline demo. Find the DC voltage drop on a copper wire run and the smallest wire size that meets your target.">
+  <meta name="theme-color" content="#14232E">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <rect x="4" y="10" width="16" height="11" rx="1.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap site-header-row">
+      <span class="brand">SG CodeLab</span>
+      <span class="edition">WireDrop Lite · Free Web Demo</span>
+    </div>
+  </header>
+
+  <p class="safety" role="note">
+    <span class="wrap">For reference only — verify with local electrical codes (NEC/IEC/KEC) and a licensed electrician.</span>
+  </p>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>DC voltage drop calculator</h1>
+      <p>For two-wire copper runs. Results update as you type.</p>
+    </div>
+
+    <noscript><p class="noscript">This calculator needs JavaScript. Turn it on for this page and reload.</p></noscript>
+
+    <div class="tool">
+      <form class="inputs" id="calc-form" novalidate autocomplete="off">
+        <div class="field">
+          <label for="voltage">System voltage</label>
+          <div class="control">
+            <input id="voltage" type="number" inputmode="decimal" min="0" max="1000" step="any" value="12" aria-describedby="voltage-error">
+            <span class="unit" aria-hidden="true">V</span>
+          </div>
+          <p class="error" id="voltage-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="current">Current</label>
+          <div class="control">
+            <input id="current" type="number" inputmode="decimal" min="0" max="1000" step="any" value="10" aria-describedby="current-error">
+            <span class="unit" aria-hidden="true">A</span>
+          </div>
+          <p class="error" id="current-error" hidden></p>
+        </div>
+
+        <div class="field field-wide">
+          <label for="length">One-way length</label>
+          <div class="control">
+            <input id="length" type="number" inputmode="decimal" min="0" max="10000" step="any" value="10" aria-describedby="length-hint length-error">
+            <span class="unit" aria-hidden="true">m</span>
+          </div>
+          <p class="hint" id="length-hint">Source to load. The return wire is already counted.</p>
+          <p class="error" id="length-error" hidden></p>
+        </div>
+
+        <div class="field field-wide">
+          <label for="wire">Copper wire size</label>
+          <div class="control">
+            <select id="wire"></select>
+          </div>
+        </div>
+
+        <fieldset class="field field-wide">
+          <legend>Target drop</legend>
+          <div class="segments">
+            <label><input type="radio" name="target" value="2"><span>2%</span></label>
+            <label><input type="radio" name="target" value="3" checked><span>3%</span></label>
+            <label><input type="radio" name="target" value="5"><span>5%</span></label>
+          </div>
+        </fieldset>
+
+        <button class="reset field-wide" id="reset" type="button">Reset to defaults</button>
+      </form>
+
+      <section class="reading" aria-labelledby="reading-title">
+        <h2 class="visually-hidden" id="reading-title">Results</h2>
+
+        <div class="run" aria-hidden="true">
+          <div class="terminal">
+            <span>Source</span>
+            <strong id="run-source">–</strong>
+          </div>
+          <div class="conductors">
+            <span class="run-label" id="run-label"></span>
+            <i class="conductor" id="conductor-out"></i>
+            <i class="conductor" id="conductor-back"></i>
+          </div>
+          <div class="terminal terminal-load">
+            <span>Load</span>
+            <strong id="run-load">–</strong>
+          </div>
+        </div>
+
+        <dl class="figures">
+          <div class="figure figure-main">
+            <dt>Voltage drop</dt>
+            <dd><output id="out-pct">–</output><output class="figure-second" id="out-drop">–</output></dd>
+          </div>
+          <div class="figure">
+            <dt>End voltage</dt>
+            <dd><output id="out-end">–</output></dd>
+          </div>
+        </dl>
+
+        <p class="badge" id="badge" data-status="idle" role="status">Waiting for inputs</p>
+
+        <div class="minimum">
+          <h3 id="min-title">Smallest copper size for 3%</h3>
+          <p class="minimum-size"><output id="out-min">–</output></p>
+          <p id="out-min-note"></p>
+          <p class="ampacity">Checks voltage drop only. Confirm separately that the wire can safely carry the current.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="locked" aria-labelledby="locked-title">
+      <h2 id="locked-title">What's in the full version</h2>
+      <ul>
+        <li><svg aria-hidden="true"><use href="#icon-lock"></use></svg><span><span class="visually-hidden">Locked: </span>AC 1φ/3φ voltage drop with aluminum conductors and temperature correction.</span></li>
+        <li><svg aria-hidden="true"><use href="#icon-lock"></use></svg><span><span class="visually-hidden">Locked: </span>Load-to-current calculator with 125% continuous load and standard breaker sizing.</span></li>
+        <li><svg aria-hidden="true"><use href="#icon-lock"></use></svg><span><span class="visually-hidden">Locked: </span>Conduit fill calculator (EMT/PVC, 53/31/40%) and 48-entry AWG/mm² &amp; conduit tables.</span></li>
+        <li><svg aria-hidden="true"><use href="#icon-lock"></use></svg><span><span class="visually-hidden">Locked: </span>Meter/foot conversion and English/Korean interface.</span></li>
+      </ul>
+    </section>
+
+    <section class="upgrade" aria-labelledby="upgrade-title">
+      <div>
+        <h2 id="upgrade-title">WireDrop for Android</h2>
+        <p>Upgrade to the full WireDrop Android app for AC 1-phase/3-phase calculations, aluminum wire &amp; temperature correction, breaker sizing, and conduit fill offline. Reference only—always verify against local electrical codes and a licensed electrician.</p>
+      </div>
+      <div class="buy">
+        <p class="price">$3.99</p>
+        <a class="buy-button" href="https://sunggu-kim.itch.io/wiredrop" target="_blank" rel="noopener noreferrer">Get WireDrop on itch.io</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Runs 100% offline in your browser — no account, no ads, no tracking.</p>
+    <p>ⓒ 2026 SG CodeLab</p>
+  </footer>
+
+  <script src="js/core/wireMath.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

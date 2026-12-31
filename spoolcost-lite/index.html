@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpoolCost Lite: 3D print cost calculator</title>
+  <meta name="description" content="Work out the filament and electricity cost of a 3D print, offline in your browser.">
+  <meta name="theme-color" content="#0F4C5C">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <span class="brand">SG CodeLab</span>
+      <span class="badge">SpoolCost Lite · Free Web Demo</span>
+    </header>
+
+    <main>
+      <h1>What does this print cost?</h1>
+
+      <noscript><p class="noscript">Turn on JavaScript to use the calculator. It runs only on this device.</p></noscript>
+
+      <div class="bench">
+        <form id="calculator" class="inputs" aria-label="Print details" novalidate>
+          <div class="field">
+            <label for="grams">Filament used</label>
+            <p class="hint" id="grams-hint">Weight from your slicer</p>
+            <div class="entry">
+              <input id="grams" name="grams" type="text" inputmode="decimal" autocomplete="off" value="85" aria-describedby="grams-unit grams-hint grams-error">
+              <span class="unit" id="grams-unit">g</span>
+            </div>
+            <p class="error" id="grams-error"></p>
+          </div>
+          <div class="field">
+            <label for="pricePerKg">Filament price</label>
+            <p class="hint" id="pricePerKg-hint">Cost of one kilogram</p>
+            <div class="entry">
+              <input id="pricePerKg" name="pricePerKg" type="text" inputmode="decimal" autocomplete="off" value="22" aria-describedby="pricePerKg-unit pricePerKg-hint pricePerKg-error">
+              <span class="unit" id="pricePerKg-unit">$/kg</span>
+            </div>
+            <p class="error" id="pricePerKg-error"></p>
+          </div>
+          <div class="field">
+            <label for="hours">Print time</label>
+            <p class="hint" id="hours-hint">1 h 30 min is 1.5</p>
+            <div class="entry">
+              <input id="hours" name="hours" type="text" inputmode="decimal" autocomplete="off" value="4.5" aria-describedby="hours-unit hours-hint hours-error">
+              <span class="unit" id="hours-unit">hr</span>
+            </div>
+            <p class="error" id="hours-error"></p>
+          </div>
+          <div class="field">
+            <label for="watts">Average power draw</label>
+            <p class="hint" id="watts-hint">Across the whole print</p>
+            <div class="entry">
+              <input id="watts" name="watts" type="text" inputmode="decimal" autocomplete="off" value="120" aria-describedby="watts-unit watts-hint watts-error">
+              <span class="unit" id="watts-unit">W</span>
+            </div>
+            <p class="error" id="watts-error"></p>
+          </div>
+          <div class="field">
+            <label for="ratePerKwh">Electricity rate</label>
+            <p class="hint" id="ratePerKwh-hint">From your power bill</p>
+            <div class="entry">
+              <input id="ratePerKwh" name="ratePerKwh" type="text" inputmode="decimal" autocomplete="off" value="0.15" aria-describedby="ratePerKwh-unit ratePerKwh-hint ratePerKwh-error">
+              <span class="unit" id="ratePerKwh-unit">$/kWh</span>
+            </div>
+            <p class="error" id="ratePerKwh-error"></p>
+          </div>
+          <button id="reset" class="reset" type="button">Reset to example values</button>
+        </form>
+
+        <section class="results" aria-labelledby="results-title">
+          <h2 id="results-title">Base cost of one print</h2>
+          <div class="total">
+            <output id="out-total" class="total-value" for="grams pricePerKg hours watts ratePerKwh" aria-live="polite">$1.95</output>
+            <svg class="spool" viewBox="0 0 120 120" aria-hidden="true">
+              <path class="strand" d="M-1200 110H60"/>
+              <circle class="wound" cx="60" cy="60" r="50"/>
+              <g class="turns">
+                <circle cx="60" cy="60" r="45"/>
+                <circle cx="60" cy="60" r="40"/>
+                <circle cx="60" cy="60" r="35"/>
+              </g>
+              <g id="spool-hub">
+                <circle class="hub" cx="60" cy="60" r="30"/>
+                <circle class="hole" cx="60" cy="60" r="9"/>
+                <circle class="hole" cx="60" cy="41" r="5.5"/>
+                <circle class="hole" cx="76.5" cy="69.5" r="5.5"/>
+                <circle class="hole" cx="43.5" cy="69.5" r="5.5"/>
+              </g>
+            </svg>
+          </div>
+          <dl class="breakdown">
+            <div><dt>Material</dt><dd id="out-material">$1.87</dd></div>
+            <div><dt>Electricity</dt><dd id="out-electricity">$0.08</dd></div>
+            <div><dt>Average per print hour</dt><dd><span id="out-hourly">$0.43</span><span class="per">/hr</span></dd></div>
+          </dl>
+          <p id="hourly-note" class="note" role="status"></p>
+          <p class="scope">Counts filament and electricity only. Each figure is rounded to the cent by itself, so lines can differ from the total by $0.01.</p>
+        </section>
+      </div>
+
+      <section class="locked" aria-labelledby="locked-title">
+        <h2 id="locked-title">What's in the full version</h2>
+        <ul>
+          <li>
+            <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor"/></svg>
+            <div>
+              <h3>Suggested selling price <span class="sr-only">(locked in Lite)</span></h3>
+              <p>Complete pricing breakdown including failure risk, depreciation, labor, fees, and profit margin.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor"/></svg>
+            <div>
+              <h3>Filament and spools <span class="sr-only">(locked in Lite)</span></h3>
+              <p>Filament length-to-weight converter (1.75/2.85mm) and local spool inventory tracker.</p>
+            </div>
+          </li>
+          <li>
+            <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="11" width="16" height="10" rx="2" fill="currentColor"/></svg>
+            <div>
+              <h3>Presets, quotes and currencies <span class="sr-only">(locked in Lite)</span></h3>
+              <p>16 material & 16 printer presets, CSV quote copy, and 4 currency options.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="upgrade" aria-labelledby="upgrade-title">
+        <div>
+          <h2 id="upgrade-title">Price the whole job, not just the plastic</h2>
+          <p>Upgrade to the full SpoolCost Android app to factor in print failure rates, machine depreciation, marketplace fees, and target profit margins offline. Track spools with zero subscriptions or ads.</p>
+        </div>
+        <a class="buy" href="https://sunggu-kim.itch.io/spoolcost" target="_blank" rel="noopener noreferrer">Get SpoolCost for $3.99</a>
+      </section>
+    </main>
+
+    <footer>
+      <p>Runs 100% offline in your browser — no account, no ads, no tracking.</p>
+      <p>ⓒ 2026 SG CodeLab</p>
+    </footer>
+  </div>
+
+  <script src="js/core/costMath.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

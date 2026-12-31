@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FretScale Lite: Fret Spacing Calculator</title>
+  <meta name="description" content="Free offline fret spacing calculator for guitar builders. Distances from the nut, spacing, and bridge position in mm.">
+  <meta name="theme-color" content="#211a17">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="lock" viewBox="0 0 20 20">
+      <path d="M6 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <rect x="4" y="9" width="12" height="8.5" rx="1.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <p class="brand">SG CodeLab</p>
+      <p class="badge">FretScale Lite · Free Web Demo</p>
+    </div>
+    <svg class="fingerboard" viewBox="0 0 1200 32" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+      <path class="wire" d="M88.3 0V32M171.7 0V32M250.3 0V32M324.6 0V32M394.7 0V32M460.8 0V32M523.3 0V32M582.2 0V32M637.8 0V32M690.3 0V32M739.9 0V32M786.7 0V32M830.8 0V32M872.5 0V32M911.8 0V32M949.0 0V32M984.0 0V32M1017.1 0V32M1048.3 0V32M1077.8 0V32M1105.6 0V32M1131.8 0V32M1156.6 0V32M1180.0 0V32"/>
+      <g class="inlay"><circle cx="211.0" cy="16" r="3.5"/><circle cx="359.6" cy="16" r="3.5"/><circle cx="492.0" cy="16" r="3.5"/><circle cx="610.0" cy="16" r="3.5"/><circle cx="892.2" cy="16" r="3.5"/><circle cx="966.5" cy="16" r="3.5"/><circle cx="1032.7" cy="16" r="3.5"/><circle cx="1091.7" cy="16" r="3.5"/><circle cx="763.3" cy="8.5" r="3.5"/><circle cx="763.3" cy="23.5" r="3.5"/><circle cx="1168.3" cy="8.5" r="3.5"/><circle cx="1168.3" cy="23.5" r="3.5"/></g>
+    </svg>
+  </header>
+
+  <main class="wrap">
+    <h1>Fret spacing calculator</h1>
+    <p class="intro">Set your scale length and read off every fret position, measured from the nut.</p>
+    <noscript><p class="notice">This calculator needs JavaScript turned on. It still runs fully offline.</p></noscript>
+
+    <div class="calculator">
+      <div class="controls">
+        <section class="panel" aria-labelledby="inputs-title">
+          <h2 id="inputs-title">Your instrument</h2>
+
+          <div class="field">
+            <label for="scale-length">Scale length</label>
+            <div class="input-unit">
+              <input id="scale-length" type="number" inputmode="decimal" step="any" value="648" autocomplete="off" aria-describedby="scale-length-error">
+              <span class="unit">mm</span>
+            </div>
+            <p class="error" id="scale-length-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="fret-count">Number of frets <span class="hint">12 to 27</span></label>
+            <div class="stepper">
+              <button type="button" id="frets-down" aria-label="One fret fewer">−</button>
+              <input id="fret-count" type="number" inputmode="numeric" min="12" max="27" step="1" value="24" autocomplete="off" aria-describedby="fret-count-error">
+              <button type="button" id="frets-up" aria-label="One fret more">+</button>
+            </div>
+            <p class="error" id="fret-count-error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="compensation">Bridge compensation</label>
+            <div class="input-unit">
+              <input id="compensation" type="number" step="any" value="2.5" autocomplete="off" aria-describedby="compensation-error">
+              <span class="unit">mm</span>
+            </div>
+            <p class="error" id="compensation-error" role="alert"></p>
+          </div>
+
+          <button type="button" id="reset" class="button-quiet">Reset to defaults</button>
+        </section>
+
+        <section class="panel results" aria-labelledby="bridge-title">
+          <h2 id="bridge-title">Bridge position</h2>
+          <p class="bridge"><output id="bridge-value" for="scale-length compensation">–</output> <span class="unit">mm from nut</span></p>
+          <p class="bridge-sum" id="bridge-sum"></p>
+          <dl class="checks">
+            <div><dt>Fret 12</dt><dd><span id="octave-value">–</span> mm</dd></div>
+            <div><dt id="last-label">Last fret</dt><dd><span id="last-value">–</span> mm</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="panel table-panel" aria-labelledby="table-title">
+        <h2 id="table-title">Fret table</h2>
+        <p class="table-note" id="table-note"></p>
+        <div class="table-scroll" role="region" aria-labelledby="table-title" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Fret</th>
+                <th scope="col">From nut</th>
+                <th scope="col">Spacing</th>
+                <th scope="col">Remaining</th>
+              </tr>
+            </thead>
+            <tbody id="fret-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="upgrade">
+      <section class="panel locked" aria-labelledby="locked-title">
+        <h2 id="locked-title">What's in the full version</h2>
+        <ul>
+          <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>Multiscale (fan-fret) offset calculator with nut/bridge angles and perpendicular fret.</span></li>
+          <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>String tension calculator (kg/lbs per string and full set) using unit weights.</span></li>
+          <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>20 instrument &amp; 12 string presets plus one-tap CSV/text export.</span></li>
+          <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>mm/in units and EN/KO languages.</span></li>
+        </ul>
+      </section>
+
+      <section class="panel cta" aria-labelledby="cta-title">
+        <h2 id="cta-title">FretScale for Android</h2>
+        <p>Unlock the full FretScale Android app for multiscale fan-fret offsets, string tension math, and 32 built-in instrument presets. Everything runs locally on your phone with zero cloud or ads.</p>
+        <div class="buy">
+          <p class="price">$2.99</p>
+          <a class="button" href="https://sunggu-kim.itch.io/fretscale" target="_blank" rel="noopener noreferrer">Get the full version</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p>Runs 100% offline in your browser — no account, no ads, no tracking.</p>
+    <p>ⓒ 2026 SG CodeLab</p>
+  </footer>
+
+  <script src="js/core/fretMath.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

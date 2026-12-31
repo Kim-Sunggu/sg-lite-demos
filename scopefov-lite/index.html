@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScopeFOV Lite: telescope magnification and field of view</title>
+  <meta name="description" content="Free offline calculator for telescope magnification, true field of view, exit pupil and focal ratio.">
+  <meta name="theme-color" content="#DCE3EA">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="lock" viewBox="0 0 20 20">
+      <path d="M6 9V6.2a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M4 9h12v8.5H4z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div class="page">
+    <header class="masthead">
+      <p class="maker">SG CodeLab</p>
+      <p class="badge">ScopeFOV Lite · Free Web Demo</p>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>What will this eyepiece show you?</h1>
+        <p>Type your telescope and eyepiece numbers. The results follow as you go.</p>
+      </div>
+
+      <noscript><p class="notice">This calculator needs JavaScript. Turn it on and reload the page.</p></noscript>
+      <p class="notice" id="load-error" hidden>The calculator files are incomplete. Unzip the whole scopefov-lite folder, then open index.html again.</p>
+
+      <section class="calculator" aria-label="Calculator">
+        <div class="setup">
+          <div class="setup-head">
+            <h2>Your setup</h2>
+            <button type="button" class="reset" id="reset">Reset</button>
+          </div>
+
+          <div class="field">
+            <label for="aperture">Aperture</label>
+            <span class="entry">
+              <input id="aperture" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="150" aria-describedby="aperture-unit aperture-error">
+              <span class="unit" id="aperture-unit">mm</span>
+            </span>
+            <p class="error" id="aperture-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="focalLength">Telescope focal length</label>
+            <span class="entry">
+              <input id="focalLength" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="750" aria-describedby="focalLength-unit focalLength-error">
+              <span class="unit" id="focalLength-unit">mm</span>
+            </span>
+            <p class="error" id="focalLength-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="eyepiece">Eyepiece focal length</label>
+            <span class="entry">
+              <input id="eyepiece" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="25" aria-describedby="eyepiece-unit eyepiece-error">
+              <span class="unit" id="eyepiece-unit">mm</span>
+            </span>
+            <p class="error" id="eyepiece-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="afov">Eyepiece apparent field (AFOV)</label>
+            <span class="entry">
+              <input id="afov" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="52" aria-describedby="afov-unit afov-error">
+              <span class="unit" id="afov-unit">°</span>
+            </span>
+            <p class="error" id="afov-error"></p>
+          </div>
+        </div>
+
+        <div class="plate">
+          <h2 class="visually-hidden">Results</h2>
+          <dl class="readouts">
+            <div class="readout">
+              <dt id="magnification-label">Magnification</dt>
+              <dd>
+                <span class="figure"><span id="magnification-value">–</span><span class="figure-unit" id="magnification-unit"></span></span>
+                <span class="working" id="magnification-working"></span>
+              </dd>
+            </div>
+            <div class="readout">
+              <dt id="trueField-label">True field (TFOV)</dt>
+              <dd>
+                <span class="figure"><span id="trueField-value">–</span><span class="figure-unit" id="trueField-unit"></span></span>
+                <span class="working" id="trueField-working"></span>
+              </dd>
+            </div>
+            <div class="readout">
+              <dt id="exitPupil-label">Exit pupil</dt>
+              <dd>
+                <span class="figure"><span id="exitPupil-value">–</span><span class="figure-unit" id="exitPupil-unit"></span></span>
+                <span class="working" id="exitPupil-working"></span>
+              </dd>
+            </div>
+            <div class="readout">
+              <dt id="focalRatio-label">Focal ratio</dt>
+              <dd>
+                <span class="figure"><span class="figure-unit" id="focalRatio-prefix"></span><span id="focalRatio-value">–</span><span class="figure-unit" id="focalRatio-unit"></span></span>
+                <span class="working" id="focalRatio-working"></span>
+              </dd>
+            </div>
+          </dl>
+          <p class="range-note" id="range-note" hidden>This combination falls outside what a telescope can do. Check that the focal lengths are in the right boxes.</p>
+        </div>
+        <p class="visually-hidden" id="announcer" role="status"></p>
+      </section>
+
+      <div class="upgrade">
+        <section class="locked" aria-labelledby="locked-title">
+          <h2 id="locked-title">What's in the full version</h2>
+          <ul>
+            <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>Barlow magnification and reticle view.</span></li>
+            <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>Optical limits calculator: Dawes resolution, max/min useful magnification, and limiting magnitude.</span></li>
+            <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>Compare 2–6 eyepieces (with Barlows) side by side and export results as CSV.</span></li>
+            <li><svg class="lock" role="img" aria-label="Locked"><use href="#lock"/></svg><span>16 telescope &amp; 16 eyepiece presets plus red night-vision theme.</span></li>
+          </ul>
+        </section>
+
+        <section class="cta" aria-labelledby="cta-title">
+          <h2 id="cta-title">ScopeFOV for Android</h2>
+          <p>Upgrade to the full ScopeFOV Android app for dark-adapted red night mode, optical limit math, and side-by-side eyepiece comparisons. Runs 100% offline under dark skies with zero ads.</p>
+          <div class="cta-action">
+            <p class="price">$2.99</p>
+            <a class="buy" href="https://sunggu-kim.itch.io/scopefov" target="_blank" rel="noopener noreferrer">Get it on itch.io</a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <p>Runs 100% offline in your browser — no account, no ads, no tracking.</p>
+      <p>ⓒ 2026 SG CodeLab</p>
+    </footer>
+  </div>
+
+  <script src="js/core/opticsMath.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

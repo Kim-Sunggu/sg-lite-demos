@@ -1,0 +1,21 @@
+Copyright (c) 2026 김성구 (SG CodeLab). All rights reserved.
+
+WireDrop Lite
+
+You may use WireDrop Lite free of charge for personal use.
+
+You may not redistribute, resell, sublicense, rent or re-upload WireDrop Lite, in
+whole or in part, in original or modified form, without written permission from
+SG CodeLab.
+
+WireDrop Lite is a reference tool. Verify every result against local electrical
+codes (NEC/IEC/KEC) and with a licensed electrician before you rely on it. It is
+provided "as is", without warranty of any kind. To the extent the law allows,
+SG CodeLab is not liable for any damage or loss that results from its use.
+
+----------------------------------------------------------------------
+
+무료 개인 사용을 허용합니다. SG CodeLab의 서면 허락 없이 원본 또는 수정본의 전부나
+일부를 재배포, 재판매, 재업로드하는 것을 금지합니다.
+
+이 도구의 결과는 참고용입니다. 현장 전기 규정과 자격 있는 전문가의 확인이 필요합니다.

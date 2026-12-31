@@ -1,0 +1,21 @@
+Copyright (c) 2026 김성구 (SG CodeLab). All rights reserved.
+
+ShutterDoF Lite (Free Web Demo)
+
+1. You may use ShutterDoF Lite free of charge for personal use.
+2. You may not redistribute, re-upload, share, sublicense, rent or resell
+   ShutterDoF Lite or any part of it, modified or unmodified.
+3. This license covers ShutterDoF Lite only. The full ShutterDoF Android app is
+   a separate paid product.
+4. ShutterDoF Lite is provided "as is", without warranty of any kind.
+   Calculated exposure times are a guide; check your exposure before relying on it.
+
+---- 한국어 안내 ----
+
+1. ShutterDoF Lite는 개인 용도로 무료로 사용할 수 있습니다.
+2. 원본이든 수정본이든 전체 또는 일부를 재배포, 재업로드, 공유, 재라이선스,
+   대여, 재판매할 수 없습니다.
+3. 이 라이선스는 ShutterDoF Lite에만 적용됩니다. ShutterDoF Android 정식판은
+   별도의 유료 상품입니다.
+4. ShutterDoF Lite는 어떠한 보증 없이 "있는 그대로" 제공됩니다.
+   계산된 노출 시간은 참고용이므로 촬영 전에 직접 확인하세요.

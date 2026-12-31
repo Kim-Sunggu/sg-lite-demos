@@ -1,0 +1,19 @@
+Copyright (c) 2026 김성구 (SG CodeLab). All rights reserved.
+
+FretScale Lite: Free Web Demo
+
+You may:
+- Use FretScale Lite free of charge for personal purposes.
+- Keep copies on your own devices for that personal use.
+
+You may not, without prior written permission from the copyright holder:
+- Redistribute FretScale Lite, in whole or in part, in original or modified form.
+- Resell, rent, sublicense, or bundle it with other products or services.
+- Remove or change this copyright notice.
+
+This license covers FretScale Lite only. The full FretScale Android app is a
+separate product.
+
+FretScale Lite is provided "as is", without warranty of any kind. Check all
+measurements before cutting. The copyright holder is not liable for any loss
+or damage arising from the use of this software.
